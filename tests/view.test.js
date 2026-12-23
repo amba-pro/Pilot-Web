@@ -65,3 +65,9 @@ test("festive title is consistent across manifest, launcher, tile and preview", 
     assert.doesNotMatch(source, /Лопни шарик|по головам/);
   }
 });
+
+test("round clock uses elapsed time, not capped animation time", () => {
+  const source = fs.readFileSync(new URL("../src/extension/BalloonGameView.js", import.meta.url), "utf8");
+  assert.match(source, /secondsLeft - elapsedMs \/ 1000/);
+  assert.match(source, /spawn\(true\)/);
+});

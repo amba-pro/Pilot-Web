@@ -162,7 +162,7 @@ function mount(container) {
     timers.add(timer);
   };
 
-  const spawn = () => {
+  const spawn = (initial = false) => {
     if (balloons.size >= 8) return;
     const size = TARGET_DIAMETER;
     const width = arena.clientWidth || 650;
@@ -177,7 +177,7 @@ function mount(container) {
     element.style.width = size + "px";
     element.style.height = size + "px";
     element.style.left = x + "px";
-    element.style.bottom = "-" + (size + 16) + "px";
+    element.style.bottom = initial ? "8px" : "-" + (size + 16) + "px";
     element.style.transform = "translate3d(0,0,0) rotate(" + (-8 + Math.random() * 16) + "deg)";
 
     const sprite = document.createElement("span");
@@ -216,9 +216,10 @@ function mount(container) {
 
   const step = (now) => {
     if (phase !== "playing" || disposed) return;
-    const delta = Math.max(0, Math.min(now - lastFrame, 50));
+    const elapsedMs = Math.max(0, now - lastFrame);
+    const delta = Math.min(elapsedMs, 250);
     lastFrame = now;
-    secondsLeft = Math.max(0, secondsLeft - delta / 1000);
+    secondsLeft = Math.max(0, secondsLeft - elapsedMs / 1000);
     showScore();
     if (secondsLeft <= 0) { finish(); return; }
 
@@ -252,7 +253,7 @@ function mount(container) {
     pauseButton.disabled = false;
     pauseButton.textContent = "Пауза";
     showScore();
-    for (let i = 0; i < 3; i++) spawn();
+    for (let i = 0; i < 3; i++) spawn(true);
     raf = requestAnimationFrame(step);
   };
 
