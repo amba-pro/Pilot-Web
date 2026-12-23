@@ -19,10 +19,10 @@ const STYLE = `
 .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:16px; }
 .card { display:flex; align-items:center; gap:18px; width:100%; min-height:82px; padding:8px;
   border:0; text-align:left; background:transparent; color:#282b34; cursor:pointer; }
-.card:hover { background:#eeeaf3; }
-.card:focus-visible { outline:3px solid #8666c0; outline-offset:2px; }
+.card:hover { background:#eaf3ee; }
+.card:focus-visible { outline:3px solid #b98c3f; outline-offset:2px; }
 .icon { flex:none; display:grid; place-items:center; width:64px; height:64px;
-  background:#875e9e; color:white; font-size:29px; }
+  background:#165b47; color:white; font-size:29px; }
 .copy { display:flex; flex-direction:column; gap:3px; min-width:0; }
 .name { font-size:14px; font-weight:600; }
 .desc { color:#737373; font-size:12px; }
@@ -66,9 +66,9 @@ function createTile(onOpen) {
   const shadow = host.attachShadow({mode:"open"});
   shadow.innerHTML = `<style>${STYLE}</style>
     <div class="grid"><button class="card" type="button" id="launch"
-    aria-label="Открыть игру Лопни шарик"><span class="icon" aria-hidden="true">🎈</span>
-    <span class="copy"><span class="name">Лопни шарик</span>
-    <span class="desc">Мини-игра · 30 секунд</span></span></button></div>`;
+    aria-label="Открыть игру НИЦ КИ: Лопни до курантов!"><span class="icon" aria-hidden="true">🎄</span>
+    <span class="copy"><span class="name">НИЦ КИ: Лопни до курантов!</span>
+    <span class="desc">Новогодняя мини-игра · 30 секунд</span></span></button></div>`;
   shadow.getElementById("launch").addEventListener("click", onOpen);
   return host;
 }
@@ -117,3 +117,4 @@ export function installStartScreenTile(onOpen) {
     ownedTile = null;
   };
 }
+

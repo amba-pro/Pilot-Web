@@ -2,8 +2,8 @@
   "manifestVersion": 1,
   "author": "amba-pro",
   "license": "MIT",
-  "title": "Лопни шарик — демонстрация Pilot-Web",
-  "version": "1.7.0",
+  "title": "НИЦ КИ: Лопни до курантов!",
+  "version": "1.8.0",
   "extension": {
     "name": "balloon_pop_demo",
     "entry": "balloon-pop.js",
@@ -15,3 +15,4 @@
     ]
   }
 }
+

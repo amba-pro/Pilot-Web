@@ -12,11 +12,11 @@ const STYLE = `
 button { font:inherit; cursor:pointer; }
 .trigger {
   position:fixed; bottom:20px; right:20px; z-index:2147483000;
-  border:1px solid #e2daff; border-radius:999px; padding:13px 20px;
-  color:#fff; background:#7352bd; box-shadow:0 8px 28px #1b124a5c;
+  border:1px solid #d9c08a; border-radius:999px; padding:13px 20px;
+  color:#fff; background:#165b47; box-shadow:0 8px 28px #092d285c;
   font-weight:800; letter-spacing:.01em;
 }
-.trigger:hover { background:#5b3a9f; }
+.trigger:hover { background:#0b4535; }
 .backdrop {
   position:fixed; inset:0; z-index:2147483001; display:grid; place-items:center;
   background:#121d358a; backdrop-filter:blur(4px); padding:16px;
@@ -47,10 +47,10 @@ button { font:inherit; cursor:pointer; }
 `;
 const TEMPLATE = `
 <style>${STYLE}</style>
-<button type="button" class="trigger" id="open" aria-label="Открыть игру Лопни шарик">🎈 Лопни шарик</button>
+<button type="button" class="trigger" id="open" aria-label="Открыть игру НИЦ КИ: Лопни до курантов!">🎄 НИЦ КИ: Лопни до курантов!</button>
 <div class="backdrop" id="overlay" hidden>
-  <section class="panel" role="dialog" aria-modal="true" aria-label="Игра Лопни шарик">
-    <header class="head"><span>🎈 Тестовое веб-расширение Pilot-Web</span>
+  <section class="panel" role="dialog" aria-modal="true" aria-label="Игра НИЦ КИ: Лопни до курантов!">
+    <header class="head"><span>🎄 Новогодняя игра НИЦ КИ</span>
       <button type="button" class="close" id="close">✕ Закрыть игру</button>
     </header>
     <div class="slot" id="slot"></div>
@@ -136,3 +136,4 @@ export function createPilotLauncher(getGameView, onCloseGame) {
     host = null;
   };
 }
+

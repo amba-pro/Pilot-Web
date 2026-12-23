@@ -2,13 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { BalloonGameView, TARGET_DIAMETER } from "../src/extension/BalloonGameView.js";
-import { HEAD_SOURCES } from "../src/extension/HeadAssets.js";
+import { ORNAMENTS, ORNAMENT_STYLE } from "../src/extension/Ornaments.js";
 
 test("Pilot-Web extension manifest maps to IOpenspaceView", () => {
   const manifest = JSON.parse(fs.readFileSync(new URL("../src/extension/extensions.config.json", import.meta.url)));
   assert.equal(manifest.extension.name, "balloon_pop_demo");
   assert.equal(manifest.extension.entry, "balloon-pop.js");
-  assert.equal(manifest.version, "1.7.0");
+  assert.equal(manifest.version, "1.8.0");
   assert.deepEqual(manifest.extension.modules, [{
     ngModuleName: "BalloonGameView",
     exposedInterface: "IOpenspaceView<PageContext>"
@@ -20,17 +20,15 @@ test("Pilot-Web extension manifest maps to IOpenspaceView", () => {
   view.dispose();
 });
 
-test("seven NEW transparent-background offline head targets", () => {
-  assert.equal(HEAD_SOURCES.length, 7);
-  for (const src of HEAD_SOURCES) {
-    assert.ok(src.startsWith("data:image/webp;base64,"), "All images are embedded WebP");
-    const data = Buffer.from(src.split(",")[1], "base64");
-    assert.ok(data.length > 500, "Image must not be empty");
-    assert.equal(data.toString("ascii", 0, 4), "RIFF");
-    assert.equal(data.toString("ascii", 8, 12), "WEBP");
-    assert.equal(data.toString("ascii", 12, 16), "VP8X", "Must use extended WebP with alpha");
-    assert.ok((data[20] & 0x10) !== 0, "Transparent alpha channel must exist");
+test("seven distinct offline holiday sprites replace photographic assets", () => {
+  assert.equal(ORNAMENTS.length, 7);
+  assert.equal(new Set(ORNAMENTS.map(o => o.kind)).size, 7);
+  for (const ornament of ORNAMENTS) {
+    assert.ok(ornament.label);
+    assert.ok(ORNAMENT_STYLE.includes(".ornament." + ornament.kind));
   }
+  assert.doesNotMatch(ORNAMENT_STYLE, /url\(|https?:|data:image/);
+  assert.equal(fs.existsSync(new URL("../src/extension/HeadAssets.js", import.meta.url)), false);
 });
 
 test("game creates particle explosions and does not import old image assets", () => {
@@ -38,23 +36,32 @@ test("game creates particle explosions and does not import old image assets", ()
   assert.match(js, /const explode = \(element\) =>/);
   assert.match(js, /explode\(b\.element\)/);
   assert.match(js, /className = "particle"/);
-  assert.doesNotMatch(js, /FACE_SOURCES|FaceAssets/);
+  assert.doesNotMatch(js, /FACE_SOURCES|FaceAssets|HEAD_SOURCES|HeadAssets/);
 });
 
-test("all moving heads have one circular 104px target size", () => {
+test("all moving ornaments have one circular 104px target size", () => {
   assert.equal(TARGET_DIAMETER, 104);
   const source = fs.readFileSync(new URL("../src/extension/BalloonGameView.js", import.meta.url), "utf8");
   assert.match(source, /const size = TARGET_DIAMETER;/);
   assert.match(source, /element\.style\.width = size \+ "px";/);
   assert.match(source, /element\.style\.height = size \+ "px";/);
   assert.match(source, /\.balloon\{[^"\n]*border-radius:50%/);
-  assert.match(source, /\.balloon img\{[^"\n]*object-fit:contain/);
+  assert.match(source, /sprite.className = "ornament " \+ ornament.kind/);
   assert.doesNotMatch(source, /Math\.round\(Math\.random\(\) \* 58\)/);
 });
 
 test("game targets use transparent circular hit boxes with no colored disk", () => {
   const js = fs.readFileSync(new URL("../src/extension/BalloonGameView.js", import.meta.url), "utf8");
   assert.match(js, /\.balloon\{[^"\n]*background:transparent/);
-  assert.match(js, /\.balloon img\{[^"\n]*object-fit:contain/);
+  assert.match(js, /sprite.setAttribute\("aria-hidden", "true"\)/);
   assert.doesNotMatch(js, /radial-gradient\(circle at 28% 22%/);
+});
+
+
+test("festive title is consistent across manifest, launcher, tile and preview", () => {
+  for (const path of ["src/extension/extensions.config.json", "src/extension/BalloonGameView.js", "src/extension/PilotLauncher.js", "src/extension/StartScreenTile.js", "preview/index.html"]) {
+    const source = fs.readFileSync(new URL("../" + path, import.meta.url), "utf8");
+    assert.match(source, /НИЦ КИ: Лопни до курантов!/);
+    assert.doesNotMatch(source, /Лопни шарик|по головам/);
+  }
 });
